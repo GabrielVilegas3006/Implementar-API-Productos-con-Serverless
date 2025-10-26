@@ -1,0 +1,23 @@
+service: productos-crud
+
+frameworkVersion: "4"
+
+provider:
+  name: aws
+  runtime: nodejs18.x
+  region: us-east-2
+  stage: dev
+  environment:
+    TABLE_NAME: ProductosTable
+
+functions:
+  api:
+    handler: handler.main
+    events:
+      - http:
+          path: /
+          method: post
+          cors: true
+
+plugins:
+  - serverless-offline
